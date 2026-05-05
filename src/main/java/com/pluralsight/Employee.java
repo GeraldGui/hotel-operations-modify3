@@ -1,12 +1,18 @@
 package com.pluralsight;
 
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class Employee {
     private int employeeId;
     private String name;
     private String department;
     private double payRate;
     private double hoursWorked;
-    //private int startTime;
+    private double startTime;
+    private LocalDateTime timeNow = LocalDateTime.now();
+    private LocalDateTime startingTime;
 
     public Employee(int employeeId, String name, String department, double payRate, double hoursWorked) {
         this.employeeId = employeeId;
@@ -65,19 +71,31 @@ public class Employee {
         }
     }
 
-    /*public void punchIn(int time) {
+    public void punchIn(double time) {
         startTime = time;
     }
 
-    public void punchOut(int time) {
+    public void punchOut(double time) {
         time -= startTime;
         time = Math.abs(time);
         hoursWorked += time;
-    }*/
+    }
 
-    public void punchTimeCard(int startTime, int time) {
+    public void punchTimeCard(double startTime, double time) {
         time -= startTime;
         time = Math.abs(time);
         hoursWorked += time;
+        startTime = 0;
+    }
+
+    public void punchIn() {
+         startingTime = timeNow;
+    }
+
+    public void punchOut() {
+        startTime = Duration.between(startingTime, timeNow).toHours();
+        hoursWorked += startTime;
+
+        startTime = 0;
     }
 }
