@@ -7,7 +7,7 @@ public class Hotel {
     private int bookedSuites;
     private int bookedBasicRooms;
 
-    public Hotel(String name, int numberOfSuites, int numberOfRooms) {
+    public Hotel(String name, int bookedSuites, int bookedBasicRooms) {
         this.name = name;
         this.numberOfSuites = 0;
         this.numberOfRooms = 0;
@@ -42,14 +42,16 @@ public class Hotel {
     }
 
     public boolean bookRoom(int numberOfRooms, boolean isSuite) {
-        return
+        if (numberOfRooms > 0) {
+            return isSuite = true;
+        } else return isSuite = false;
     }
 
     public void getAvailableSuites() {
-
+        System.out.println(getNumberOfSuites());
     }
 
     public void getAvailableRooms() {
-
+        bookRoom(getNumberOfRooms(), true);
     }
 }
